@@ -1,0 +1,30 @@
+// For format details, see https://aka.ms/devcontainer.json. 
+// For config options, see the README at: https://github.com/devcontainers/templates/tree/main/src/javascript-node
+{
+  "name": "Home Automation Dev",
+  
+  // Use the official Microsoft Node.js image as base
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+
+  // Expose the app port
+  "forwardPorts": [3000],
+
+  // Automatically install dependencies after container setup
+  "postCreateCommand": "npm install",
+
+  // Add useful VS Code extensions & settings
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.shell.linux": "/bin/bash"
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+
+  // Run container as Node user (non-root)
+  "remoteUser": "node"
+}

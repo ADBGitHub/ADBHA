@@ -1,0 +1,109 @@
+{
+  "home": {
+    "name": "Abhinay's Smart Home",
+    "rooms": [
+      {
+        "id": 1,
+        "name": "Living Room",
+        "appliances": [
+          {
+            "id": 101,
+            "name": "Light 1",
+            "type": "Light",
+            "state": false
+          },
+          {
+            "id": 102,
+            "name": "Light 2",
+            "type": "Light",
+            "state": false
+          },
+          {
+            "id": 103,
+            "name": "Fan",
+            "type": "Fan",
+            "state": false
+          },
+          {
+            "id": 104,
+            "name": "WiFi",
+            "type": "Device",
+            "state": false
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Bedroom",
+        "appliances": [
+          {
+            "id": 201,
+            "name": "Main Light",
+            "type": "Light",
+            "state": false
+          },
+          {
+            "id": 202,
+            "name": "Night Light",
+            "type": "Light",
+            "state": false
+          },
+          {
+            "id": 203,
+            "name": "Fan",
+            "type": "Fan",
+            "state": false
+          },
+          {
+            "id": 204,
+            "name": "Cooler",
+            "type": "Appliances",
+            "state": false
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Kitchen",
+        "appliances": [
+          {
+            "id": 301,
+            "name": "Light",
+            "type": "Light",
+            "state": false
+          },
+          {
+            "id": 302,
+            "name": "Exhaust Fan",
+            "type": "Fan",
+            "state": false
+          },
+          {
+            "id": 303,
+            "name": "Refrigirator",
+            "type": "Appliance",
+            "state": false
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Bathroom",
+        "appliances": [
+          {
+            "id": 401,
+            "name": "Light",
+            "type": "Light",
+            "state": false
+          },
+          {
+            "id": 402,
+            "name": "Exhost",
+            "type": "Appliances",
+            "state": false
+          }
+        ]
+      }
+    ]
+  }
+}

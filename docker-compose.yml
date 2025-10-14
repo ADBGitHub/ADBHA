@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    container_name: adb_pg
+    restart: always
+    environment:
+      POSTGRES_USER: adb
+      POSTGRES_PASSWORD: Pipal1303@pg
+      POSTGRES_DB: adbdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:7
+    container_name: adb_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"   # GUI: http://localhost:5050
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+  pgweb:
+    image: sosedoff/pgweb
+    container_name: adb_pgweb
+    restart: always
+    ports:
+      - "8081:8081"   # GUI: http://localhost:8081
+    environment:
+      DATABASE_URL: postgres://postgres:mysecretpassword@postgres:5432/home_automation?sslmode=disable
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+  pgadmin_data:

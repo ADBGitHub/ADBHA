@@ -6,7 +6,27 @@
 
 version: 2
 updates:
- - package-ecosystem: "devcontainers"
-   directory: "/"
-   schedule:
-     interval: weekly
+  # 1. Keep Node.js (npm) dependencies updated
+  - package-ecosystem: "npm"
+    directory: "/" # Location of your package.json
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "deps(npm)"
+    open-pull-requests-limit: 10
+
+  # 2. Keep DevContainers updated (you already had this)
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "deps(devcontainer)"
+
+  # 3. Keep Docker base images updated
+  - package-ecosystem: "docker"
+    directory: "/" # Location of your Dockerfile if you add one
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "deps(docker)"
